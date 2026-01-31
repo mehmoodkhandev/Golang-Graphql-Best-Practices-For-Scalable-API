@@ -1,0 +1,50 @@
+# GraphQL schema example
+#
+# https://gqlgen.com/getting-started/
+
+type JobListing {
+  _id: String!
+  title: String!
+  description: String!
+  company: String!
+  url: String!
+}
+
+type JobListingResponse {
+  _id: String!
+  title: String
+  description: String
+  company: String
+  url: String
+}
+
+type Query {
+  jobs: [JobListing!]!
+  job(id: ID!): JobListing!
+}
+
+type Mutation {
+  createJobListing(input: CreateJobListingInput!): CreateJobResponse!
+  updateJobListing(id: ID!, input: UpdateJobListingInput!): UpdateJobResponse!
+  deleteJobListing(id: ID!): DeleteJobResponse!
+}
+
+input CreateJobListingInput{title: String!, description: String!, company: String!, url: String!}
+
+input UpdateJobListingInput {title: String, description: String, company: String, url: String}
+
+type CreateJobResponse {
+  jobId: ID!
+  job: JobListingResponse!
+  success: Boolean!
+}
+
+type UpdateJobResponse {
+  jobId: ID!
+  job: JobListingResponse!
+  success: Boolean!
+}
+type DeleteJobResponse {
+  deleteJobId: ID!
+  success: Boolean!
+}
